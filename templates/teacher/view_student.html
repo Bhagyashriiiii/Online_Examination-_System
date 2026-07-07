@@ -1,0 +1,40 @@
+{% extends 'teacher/teacherbase.html' %}
+{% block content %}
+
+<h2>Registered Students</h2>
+
+<h3>Male Students</h3>
+<table border="1" width="100%">
+  <tr>
+    <th>Name</th>
+    <th>Contact</th>
+  </tr>
+  {% for s in male_students %}
+  <tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.contact }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="2">No Male Students</td></tr>
+  {% endfor %}
+</table>
+
+<br>
+
+<h3>Female Students</h3>
+<table border="1" width="100%">
+  <tr>
+    <th>Name</th>
+    <th>Contact</th>
+  </tr>
+  {% for s in female_students %}
+  <tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.contact }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="2">No Female Students</td></tr>
+  {% endfor %}
+</table>
+
+{% endblock %}
